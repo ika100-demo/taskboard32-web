@@ -10,12 +10,14 @@ tasks:
     covers: [AC-001.5]
     parallel_safe: true
     depends_on: []
+    done: true
   - id: t2
     title: Add the server-side Task API client and document TASK_API_URL
     files: [lib/tasks/api.ts, docs/env-vars.md]
     covers: [AC-001.3, AC-001.4, AC-001.6, AC-001.7, AC-001.8]
     parallel_safe: true
     depends_on: []
+    done: true
   - id: t3
     title: Add the TaskBoard form and list, the create-task server action and the contract adapter
     files: [app/_actions/create-task.ts, app/_components/task-board.tsx, app/_components/task-item.tsx, app/globals.css, tests/contract/adapter.ts]
