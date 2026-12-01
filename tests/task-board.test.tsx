@@ -27,7 +27,7 @@ async function submit() {
 
 describe("TaskBoard creating a task", () => {
   it("AC-001.3 sends POST /tasks with title and due date and shows the created task, clearing the form", async () => {
-    const created = task(1, "Write report", "2026-12-24");
+    const created = task(1, "Server stored report", "2027-02-03");
     const fetchMock = stubFetch(() => json(201, created));
     await renderBoard();
 
@@ -42,8 +42,10 @@ describe("TaskBoard creating a task", () => {
 
     const items = within(screen.getByRole("list")).getAllByRole("listitem");
     expect(items).toHaveLength(1);
-    expect(items[0]).toHaveTextContent("Write report");
-    expect(items[0]).toHaveTextContent("2026-12-24");
+    expect(items[0]).toHaveTextContent("Server stored report");
+    expect(items[0]).toHaveTextContent("2027-02-03");
+    expect(items[0]).not.toHaveTextContent("Write report");
+    expect(items[0]).not.toHaveTextContent("2026-12-24");
     expect(screen.getByLabelText("Title")).toHaveValue("");
     expect(screen.getByLabelText("Due date (optional)")).toHaveValue("");
     expect(screen.queryByText("No tasks yet")).not.toBeInTheDocument();
@@ -181,12 +183,18 @@ describe("TaskBoard when saving fails", () => {
   }
 
   it("AC-001.8 gives the POST a 5 second abort signal", async () => {
-    const fetchMock = stubFetch(() => json(201, task(1, "Write report", null)));
-    await renderBoard();
+    const timeoutSpy = vi.spyOn(AbortSignal, "timeout");
+    try {
+      const fetchMock = stubFetch(() => json(201, task(1, "Write report", null)));
+      await renderBoard();
 
-    fill("Write report", "");
-    await submit();
+      fill("Write report", "");
+      await submit();
 
-    expect(posts(fetchMock)[0]?.init?.signal).toBeInstanceOf(AbortSignal);
+      expect(posts(fetchMock)[0]?.init?.signal).toBeInstanceOf(AbortSignal);
+      expect(timeoutSpy).toHaveBeenCalledWith(5000);
+    } finally {
+      timeoutSpy.mockRestore();
+    }
   });
 });

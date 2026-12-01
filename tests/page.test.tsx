@@ -87,10 +87,16 @@ describe("HomePage when the Task API fails", () => {
   }
 
   it("AC-001.7 gives the API call a 5 second abort signal", async () => {
-    const fetchMock = stubFetch(() => json(200, []));
-    const HomePage = await loadHomePage();
-    render(await HomePage());
-    const init = fetchMock.mock.calls[0]?.[1] as RequestInit | undefined;
-    expect(init?.signal).toBeInstanceOf(AbortSignal);
+    const timeoutSpy = vi.spyOn(AbortSignal, "timeout");
+    try {
+      const fetchMock = stubFetch(() => json(200, []));
+      const HomePage = await loadHomePage();
+      render(await HomePage());
+      const init = fetchMock.mock.calls[0]?.[1] as RequestInit | undefined;
+      expect(init?.signal).toBeInstanceOf(AbortSignal);
+      expect(timeoutSpy).toHaveBeenCalledWith(5000);
+    } finally {
+      timeoutSpy.mockRestore();
+    }
   });
 });
