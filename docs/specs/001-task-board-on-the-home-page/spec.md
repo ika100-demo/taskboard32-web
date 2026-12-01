@@ -1,7 +1,7 @@
 ---
 spec_id: 001-task-board-on-the-home-page
 title: Task board on the home page
-status: approved
+status: building
 priority: P1
 shape: web-nextjs
 parent: ika100-demo/taskboard32-gitops:001-persistent-tasks-and-web-task-board
@@ -150,3 +150,4 @@ Document TASK_API_URL in docs/env-vars.md (local default http://localhost:8080).
 
 - 2026-12-01 created from the system plan, with its criteria (spec 147)
 - 2026-12-01 approved
+- 2026-12-01 building
