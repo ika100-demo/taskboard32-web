@@ -9,6 +9,12 @@ Configuration is read exclusively from environment variables. Defaults below are
 | `PORT` | `3000` | HTTP port the server listens on. |
 | `NODE_ENV` | `production` (in the image) | Node environment. |
 
+## Task API
+
+| Variable | Default | Description |
+|---|---|---|
+| `TASK_API_URL` | `http://localhost:8080` | Base URL of the Task API. Server-only (never `NEXT_PUBLIC_*`), cluster-internal; the deployed value is set in the gitops repo. |
+
 ## Observability
 
 | Variable | Default | Description |
